@@ -307,6 +307,8 @@ void PresentationCommon::CalculatePostShaderUniforms(int bufferWidth, int buffer
 	uniforms->setting[1] = GetShaderSettingValue(shaderInfo, 1, "SettingCurrentValue2");
 	uniforms->setting[2] = GetShaderSettingValue(shaderInfo, 2, "SettingCurrentValue3");
 	uniforms->setting[3] = GetShaderSettingValue(shaderInfo, 3, "SettingCurrentValue4");
+	if (shaderInfo->section == "SideBySide")
+		uniforms->setting[0] = g_Config.bStereoSwapEyes ? 1.0f : 0.0f;
 }
 
 static std::string ReadShaderSrc(const Path &filename) {

@@ -434,6 +434,7 @@ public:
 
 	// Note that this is separate from VR stereo, though it'll share some code paths.
 	bool bStereoRendering;
+	bool bStereoSwapEyes;
 	// There can only be one, unlike regular post shaders.
 	std::string sStereoToMonoShader;
 

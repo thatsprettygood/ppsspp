@@ -575,6 +575,10 @@ static void BuildGraphicsPage(SettingsPage *page) {
 			return stereoShaderChoice;
 		}).EnabledFunc(enableStereo);
 
+		page->Setting(&g_Config.bStereoSwapEyes).EnabledFunc([=] {
+			return enableStereo() && g_Config.sStereoToMonoShader == "SideBySide";
+		});
+
 		const ShaderInfo *shaderInfo = GetPostShaderInfo(g_Config.sStereoToMonoShader);
 		if (shaderInfo) {
 			for (size_t i = 0; i < ARRAY_SIZE(shaderInfo->settings); ++i) {
